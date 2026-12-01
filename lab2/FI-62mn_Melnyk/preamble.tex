@@ -1,0 +1,95 @@
+\documentclass[a4paper,14pt]{extarticle}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{ukrainian}
+\setotherlanguage{english}
+\setmainfont{LiberationSerif}[
+  Path=/usr/share/fonts/truetype/liberation/,
+  Extension=.ttf,
+  UprightFont=LiberationSerif-Regular,
+  BoldFont=LiberationSerif-Bold,
+  ItalicFont=LiberationSerif-Italic,
+  BoldItalicFont=LiberationSerif-BoldItalic
+]
+\setsansfont{LiberationSans}[
+  Path=/usr/share/fonts/truetype/liberation/,
+  Extension=.ttf,
+  UprightFont=LiberationSans-Regular,
+  BoldFont=LiberationSans-Bold,
+  ItalicFont=LiberationSans-Italic,
+  BoldItalicFont=LiberationSans-BoldItalic
+]
+\setmonofont{DejaVuSansMono}[
+  Path=/usr/share/fonts/truetype/dejavu/,
+  Extension=.ttf,
+  UprightFont=DejaVuSansMono,
+  BoldFont=DejaVuSansMono-Bold,
+  ItalicFont=DejaVuSansMono-Oblique,
+  BoldItalicFont=DejaVuSansMono-BoldOblique,
+  Scale=0.78
+]
+
+\usepackage{geometry}
+\geometry{a4paper,left=30mm,right=15mm,top=20mm,bottom=20mm}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fvextra}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  pdfborder={0 0 0}
+}
+
+\captionsetup{
+  font=normalsize,
+  labelfont=bf,
+  labelsep=endash,
+  justification=centering,
+  singlelinecheck=false
+}
+\titleformat{\section}{\normalsize\bfseries\centering}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+\setlist[enumerate]{leftmargin=1.5cm,itemsep=0.55em,topsep=0.4em}
+\fvset{breaklines,breakanywhere,fontsize=\footnotesize}
+\setlength{\emergencystretch}{2em}
+\hbadness=4000
+\renewcommand{\arraystretch}{1.15}
+
+\AddToHook{begindocument/end}{%
+  \renewcommand{\tablename}{Таблиця}%
+  \renewcommand{\figurename}{Рисунок}%
+  \renewcommand{\refname}{Перелік використаних джерел}%
+}
+
+\newcommand{\laboutput}[1]{%
+  \par\nopagebreak\vspace{0.35em}%
+  {\setstretch{1.0}\VerbatimInput[breaklines,breakanywhere,fontsize=\footnotesize]{#1}}%
+  \par\vspace{0.45em}%
+}

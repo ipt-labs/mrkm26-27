@@ -1,0 +1,13 @@
+Експеримент: криптографічно стійкий генератор
+Python 3.12.3, Linux 7.0.0-44-generic
+API: secrets.token_bytes -> os.urandom
+На Linux os.urandom читає ядерний CSPRNG через getrandom(2).
+Користувацький seed цей API не приймає.
+Довжина ключа: 256 біт
+
+  key_1 = e810659e05622cc796d925a49726ba4b1ac37d630b171840e30216b9fc9eea60
+  key_2 = 116e3906df5f18533b67b73f44c0620d43106e24d39fe6b38e9ac69c4774ea03
+  key_3 = b38c65508d0f793280d02bfe69c4bd1876be9a612fb4a3fded9f280a28332267
+  key_4 = 298ea9e986340bf999325c3ecbe1d5688286f771c53f6b04c1c0c7513a069b7d
+
+Повторний запуск процесу дає інші байти: seed програми не фіксується.
