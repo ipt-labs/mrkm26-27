@@ -1,0 +1,23 @@
+Експеримент: узгодження спільного секрету X25519
+Бібліотека: cryptography 50.0.2
+Закриті ключі у вивід не друкуються.
+
+Крок 1–2. Alice і Bob незалежно генерують пари ключів
+  public_key_Alice = 17e153aebc3eb0089e230af6426a53ed738d3cb6863f63276f18ee20d3553d4f
+  public_key_Bob = 5f21608cacff81e9c957b08a9e9f29daff2e0be16eef26b320f09de9de820b3a
+
+Крок 3. Між сторонами передано лише відкриті ключі
+  Alice отримує public_key_Bob
+  Bob отримує public_key_Alice
+
+Крок 4–5. Кожна сторона рахує спільний секрет локально
+  shared_Alice = 8275a517a8786729df712e6a7ded7bc327fd4cbc00cb031ce34d0bf0781ec364
+  shared_Bob = 8275a517a8786729df712e6a7ded7bc327fd4cbc00cb031ce34d0bf0781ec364
+  Секрети збігаються: так
+
+Похідний ключ AES-256 через HKDF-SHA256, info = lab3-x25519
+  aes_key_Alice = 4e7075ea24f4cb6b5846c3b086d6ab1939a24b7e2f2b67791f513bcac615419c
+  aes_key_Bob = 4e7075ea24f4cb6b5846c3b086d6ab1939a24b7e2f2b67791f513bcac615419c
+  Похідні ключі збігаються: так
+
+Сам спільний секрет мережею не передавався.
